@@ -1,0 +1,1343 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مدن السعودية</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&amp;family=Poppins:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #1A237E;
+            --secondary-color: #C9B037;
+            --accent-color: #E8F5E8;
+            --text-light: #ffffff;
+            --text-dark: #1a1a1a;
+            --bg-gradient: linear-gradient(135deg, #0D1B2A 0%, #1A237E 25%, #283593 50%, #3949AB 75%, #5C6BC0 100%);
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --gold-gradient: linear-gradient(45deg, #C9B037, #FFD700, #FFF8DC);
+            --elegant-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-light);
+            min-height: 100%;
+            line-height: 1.6;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body.en {
+            font-family: 'Poppins', sans-serif;
+            direction: ltr;
+        }
+
+        /* Animated Background Elements */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(201, 176, 55, 0.08) 0%, transparent 60%),
+                radial-gradient(circle at 80% 20%, rgba(232, 245, 232, 0.05) 0%, transparent 60%),
+                radial-gradient(circle at 40% 40%, rgba(26, 35, 126, 0.1) 0%, transparent 60%),
+                radial-gradient(circle at 60% 70%, rgba(201, 176, 55, 0.06) 0%, transparent 50%);
+            animation: backgroundFloat 25s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(45deg, transparent 30%, rgba(201, 176, 55, 0.02) 50%, transparent 70%),
+                linear-gradient(-45deg, transparent 30%, rgba(26, 35, 126, 0.03) 50%, transparent 70%);
+            animation: elegantShimmer 30s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes elegantShimmer {
+            0%, 100% { opacity: 0.3; transform: translateX(0) translateY(0); }
+            50% { opacity: 0.6; transform: translateX(20px) translateY(-10px); }
+        }
+
+        @keyframes backgroundFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-20px) rotate(1deg); }
+            66% { transform: translateY(10px) rotate(-1deg); }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header with Elegant Design */
+        .header {
+            background: linear-gradient(135deg, 
+                rgba(13, 27, 42, 0.95) 0%, 
+                rgba(26, 35, 126, 0.92) 50%,
+                rgba(40, 53, 147, 0.95) 100%);
+            backdrop-filter: blur(25px);
+            padding: 25px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid var(--secondary-color);
+            box-shadow: var(--elegant-shadow);
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--gold-gradient);
+            opacity: 0.8;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 36px;
+            font-weight: 300;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(201, 176, 55, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            letter-spacing: 2px;
+            position: relative;
+        }
+
+        .logo::before {
+            content: '👑';
+            font-size: 42px;
+            animation: elegantPulse 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 10px rgba(201, 176, 55, 0.4));
+        }
+
+        @keyframes elegantPulse {
+            0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.9; }
+            50% { transform: scale(1.05) rotate(2deg); opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .language-toggle {
+            background: var(--glass-bg);
+            border: 2px solid var(--secondary-color);
+            color: var(--text-light);
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 14px;
+            backdrop-filter: blur(10px);
+        }
+
+        .language-toggle:hover {
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(232, 185, 49, 0.4);
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .nav-tab {
+            background: var(--glass-bg);
+            border: 1px solid rgba(201, 176, 55, 0.2);
+            color: var(--text-light);
+            padding: 14px 28px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            font-weight: 400;
+            font-size: 15px;
+            backdrop-filter: blur(15px);
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-tab::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(201, 176, 55, 0.15), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .nav-tab:hover::before {
+            left: 100%;
+        }
+
+        .nav-tab:hover {
+            border-color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(201, 176, 55, 0.25);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .nav-tab.active {
+            background: var(--gold-gradient);
+            color: var(--primary-color);
+            border-color: var(--secondary-color);
+            box-shadow: 0 15px 40px rgba(201, 176, 55, 0.4);
+            font-weight: 600;
+            transform: translateY(-2px);
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 80px 0;
+            min-height: 80vh;
+        }
+
+        .content-section {
+            display: none;
+            animation: slideInUp 0.6s ease-out;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes slideInUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(30px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+
+        /* Home Section with Saudi Theme */
+        .home-intro {
+            text-align: center;
+            margin-bottom: 80px;
+            position: relative;
+        }
+
+        .home-intro::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--secondary-color), var(--accent-color), var(--secondary-color));
+            border-radius: 2px;
+        }
+
+        .home-intro h1 {
+            font-size: 64px;
+            font-weight: 200;
+            margin-bottom: 40px;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 50px rgba(201, 176, 55, 0.3);
+            line-height: 1.1;
+            letter-spacing: 3px;
+            position: relative;
+        }
+
+        .home-intro h1::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 2px;
+            background: var(--gold-gradient);
+            border-radius: 1px;
+            opacity: 0.7;
+        }
+
+        .home-intro p {
+            font-size: 22px;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 900px;
+            margin: 0 auto;
+            line-height: 1.8;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .saudi-map-section {
+            text-align: center;
+            margin: 60px 0;
+            padding: 40px;
+            background: var(--glass-bg);
+            border-radius: 25px;
+            border: 2px solid rgba(232, 185, 49, 0.2);
+            backdrop-filter: blur(15px);
+        }
+
+        .saudi-map {
+            max-width: 600px;
+            width: 100%;
+            height: 400px;
+            background-image: url('images/saudi-map.jpg');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            margin: 0 auto;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .saudi-map::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, 
+                rgba(43, 90, 135, 0.1), 
+                rgba(232, 185, 49, 0.1), 
+                rgba(212, 175, 55, 0.1));
+            border-radius: 20px;
+        }
+
+        .cities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-bottom: 100px;
+        }
+
+        .city-card {
+            background: var(--card-bg);
+            border-radius: 30px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(201, 176, 55, 0.15);
+            position: relative;
+            height: 320px;
+            backdrop-filter: blur(20px);
+        }
+
+        .city-card:hover {
+            transform: translateY(-20px) scale(1.03);
+            box-shadow: var(--elegant-shadow);
+            border-color: var(--secondary-color);
+        }
+
+        .city-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, 
+                rgba(201, 176, 55, 0.1) 0%, 
+                transparent 50%, 
+                rgba(26, 35, 126, 0.1) 100%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            z-index: 1;
+        }
+
+        .city-card:hover::before {
+            opacity: 1;
+        }
+
+        .city-card-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.6);
+            transition: all 0.4s ease;
+        }
+
+        .city-card:hover .city-card-bg {
+            filter: brightness(0.8);
+            transform: scale(1.1);
+        }
+
+        .city-card-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, 
+                rgba(46, 125, 50, 0.7) 0%, 
+                rgba(255, 107, 53, 0.3) 50%, 
+                rgba(255, 213, 79, 0.7) 100%);
+            opacity: 0.8;
+            transition: opacity 0.4s ease;
+        }
+
+        .city-card:hover .city-card-overlay {
+            opacity: 0.6;
+        }
+
+        .city-card-content {
+            position: relative;
+            z-index: 3;
+            padding: 40px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .city-card h3 {
+            font-size: 32px;
+            font-weight: 700;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.8);
+            margin-bottom: 10px;
+            color: var(--text-light);
+        }
+
+        .city-card .city-subtitle {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.9);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+            font-weight: 500;
+        }
+
+        /* City Details with Enhanced Design */
+        .city-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .city-info {
+            background: var(--glass-bg);
+            padding: 50px;
+            border-radius: 25px;
+            border: 2px solid rgba(232, 185, 49, 0.2);
+            backdrop-filter: blur(15px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .city-info::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+        }
+
+        .city-info h2 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: var(--secondary-color);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .city-info h3 {
+            font-size: 26px;
+            font-weight: 600;
+            margin: 35px 0 20px 0;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .city-info p {
+            font-size: 19px;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 25px;
+            line-height: 1.8;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .temperature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .temp-item {
+            background: linear-gradient(135deg, 
+                rgba(255, 107, 53, 0.2), 
+                rgba(46, 125, 50, 0.2));
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid rgba(255, 107, 53, 0.3);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .temp-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 107, 53, 0.3);
+        }
+
+        .temp-item strong {
+            color: var(--secondary-color);
+            font-size: 18px;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .news-highlight {
+            background: linear-gradient(135deg, 
+                rgba(255, 213, 79, 0.2), 
+                rgba(255, 107, 53, 0.2));
+            padding: 30px;
+            border-radius: 20px;
+            border-right: 5px solid var(--accent-color);
+            margin: 25px 0;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .news-highlight::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255, 107, 53, 0.1), transparent);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .city-image {
+            background-size: cover;
+            background-position: center;
+            border-radius: 25px;
+            min-height: 500px;
+            border: 3px solid rgba(232, 185, 49, 0.3);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .city-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, 
+                rgba(46, 125, 50, 0.2), 
+                rgba(255, 107, 53, 0.1), 
+                rgba(255, 213, 79, 0.2));
+        }
+
+        /* Contact Section with Saudi Theme */
+        .contact-section {
+            background: var(--glass-bg);
+            padding: 80px 50px;
+            border-radius: 30px;
+            margin-top: 100px;
+            border: 3px solid rgba(232, 185, 49, 0.3);
+            backdrop-filter: blur(20px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, 
+                var(--primary-color), 
+                var(--secondary-color), 
+                var(--accent-color), 
+                var(--secondary-color), 
+                var(--primary-color));
+        }
+
+        .contact-section h2 {
+            text-align: center;
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 50px;
+            color: var(--secondary-color);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--text-light);
+            font-size: 16px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(232, 185, 49, 0.3);
+            border-radius: 15px;
+            padding: 18px;
+            color: var(--text-light);
+            font-size: 16px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 20px rgba(232, 185, 49, 0.4);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 140px;
+        }
+
+        .submit-btn {
+            background: var(--gold-gradient);
+            border: none;
+            border-radius: 50px;
+            padding: 20px 45px;
+            color: var(--primary-color);
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            font-family: inherit;
+            letter-spacing: 1.5px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(201, 176, 55, 0.3);
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(201, 176, 55, 0.4);
+            filter: brightness(1.1);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .social-links {
+            text-align: center;
+        }
+
+        .social-links h3 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 40px;
+            color: var(--text-light);
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 70px;
+            height: 70px;
+            background: var(--glass-bg);
+            border-radius: 50%;
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 28px;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .social-icon:hover {
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            transform: translateY(-8px) scale(1.1);
+            box-shadow: 0 15px 30px rgba(255, 215, 0, 0.4);
+        }
+
+        .success-message {
+            background: rgba(76, 175, 80, 0.2);
+            border: 2px solid #4CAF50;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 25px;
+            text-align: center;
+            color: #4CAF50;
+            font-weight: 600;
+            display: none;
+            backdrop-filter: blur(10px);
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--text-light);
+            animation: spin 1s ease-in-out infinite;
+            margin-left: 10px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .logo-section {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-tabs {
+                justify-content: center;
+            }
+
+            .nav-tab {
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+
+            .home-intro h1 {
+                font-size: 42px;
+            }
+
+            .home-intro p {
+                font-size: 18px;
+            }
+
+            .city-details {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .cities-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .temperature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .saudi-map {
+                height: 300px;
+            }
+
+            .city-info,
+            .contact-section {
+                padding: 30px;
+            }
+        }
+
+        /* Language-specific styles */
+        .en .nav-tab,
+        .en .language-toggle,
+        .en .submit-btn {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .en .home-intro h1,
+        .en .city-info h2,
+        .en .contact-section h2 {
+            font-family: 'Poppins', sans-serif;
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <header class="header">
+   <div class="container">
+    <nav class="nav-container">
+     <div class="logo-section">
+      <div class="logo" id="site-title">
+       مدن السعودية
+      </div><button class="language-toggle" id="languageToggle">English</button>
+     </div>
+     <div class="nav-tabs"><button class="nav-tab active" data-city="home"> <span class="ar">الرئيسية</span> <span class="en" style="display: none;">Home</span> </button> <button class="nav-tab" data-city="riyadh"> <span class="ar">الرياض</span> <span class="en" style="display: none;">Riyadh</span> </button> <button class="nav-tab" data-city="jeddah"> <span class="ar">جدة</span> <span class="en" style="display: none;">Jeddah</span> </button> <button class="nav-tab" data-city="mecca"> <span class="ar">مكة المكرمة</span> <span class="en" style="display: none;">Mecca</span> </button> <button class="nav-tab" data-city="dammam"> <span class="ar">الدمام</span> <span class="en" style="display: none;">Dammam</span> </button>
+     </div>
+    </nav>
+   </div>
+  </header>
+  <main class="main-content">
+   <div class="container"><!-- Home Section -->
+    <section id="home" class="content-section active">
+     <div class="home-intro">
+      <h1><span class="ar">مرحبًا بكم في مدن السعودية</span> <span class="en" style="display: none;">Welcome to Saudi Cities</span></h1>
+      <p id="welcome-message"><span class="ar">اكتشفوا سحر وتنوع مدن المملكة من حيث الثقافة، المناخ، والفعاليات الحديثة في كل مدينة.</span> <span class="en" style="display: none;">Discover the magic and diversity of the Kingdom's cities in terms of culture, climate, and modern events in each city.</span></p>
+     </div>
+     <div class="saudi-map-section">
+      <div class="saudi-map"></div>
+     </div>
+     <div class="cities-grid">
+      <div class="city-card" data-city="riyadh">
+       <div class="city-card-bg" style="background-image: url('https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=80'); background-color: var(--primary-color);"></div>
+       <div class="city-card-overlay"></div>
+       <div class="city-card-content">
+        <h3><span class="ar">الرياض</span> <span class="en" style="display: none;">Riyadh</span></h3>
+        <div class="city-subtitle"><span class="ar">عاصمة المملكة</span> <span class="en" style="display: none;">Capital of the Kingdom</span>
+        </div>
+       </div>
+      </div>
+      <div class="city-card" data-city="jeddah">
+       <div class="city-card-bg" style="background-image: url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=80'); background-color: var(--secondary-color);"></div>
+       <div class="city-card-overlay"></div>
+       <div class="city-card-content">
+        <h3><span class="ar">جدة</span> <span class="en" style="display: none;">Jeddah</span></h3>
+        <div class="city-subtitle"><span class="ar">عروس البحر الأحمر</span> <span class="en" style="display: none;">Bride of the Red Sea</span>
+        </div>
+       </div>
+      </div>
+      <div class="city-card" data-city="mecca">
+       <div class="city-card-bg" style="background-image: url('https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=80'); background-color: var(--accent-color);"></div>
+       <div class="city-card-overlay"></div>
+       <div class="city-card-content">
+        <h3><span class="ar">مكة المكرمة</span> <span class="en" style="display: none;">Mecca</span></h3>
+        <div class="city-subtitle"><span class="ar">المدينة المقدسة</span> <span class="en" style="display: none;">The Holy City</span>
+        </div>
+       </div>
+      </div>
+      <div class="city-card" data-city="dammam">
+       <div class="city-card-bg" style="background-image: url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=80'); background-color: var(--primary-color);"></div>
+       <div class="city-card-overlay"></div>
+       <div class="city-card-content">
+        <h3><span class="ar">الدمام</span> <span class="en" style="display: none;">Dammam</span></h3>
+        <div class="city-subtitle"><span class="ar">عاصمة المنطقة الشرقية</span> <span class="en" style="display: none;">Eastern Province Capital</span>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Riyadh Section -->
+    <section id="riyadh" class="content-section">
+     <div class="city-details">
+      <div class="city-info">
+       <h2><span class="ar">الرياض</span> <span class="en" style="display: none;">Riyadh</span></h2>
+       <p><span class="ar">الرياض هي عاصمة المملكة وأكبر مدنها، تشتهر بالنمو العمراني السريع وتضم معالم مثل برج الفيصلية وقصر المصمك.</span> <span class="en" style="display: none;">Riyadh is the capital and largest city of the Kingdom, famous for its rapid urban growth and landmarks such as Al Faisaliah Tower and Masmak Palace.</span></p>
+       <div class="news-highlight">
+        <h3><span class="ar">📰 خبر حديث</span> <span class="en" style="display: none;">📰 Recent News</span></h3>
+        <p><span class="ar">مهرجان "بوليفارد رياض سيتي" يستمر في جذب الزوار بفعالياته الثقافية والترفيهية المتنوعة.</span> <span class="en" style="display: none;">"Boulevard Riyadh City" festival continues to attract visitors with its diverse cultural and entertainment activities.</span></p>
+       </div>
+       <h3><span class="ar">🌡️ درجات الحرارة</span> <span class="en" style="display: none;">🌡️ Temperature</span></h3>
+       <div class="temperature-grid">
+        <div class="temp-item"><strong> <span class="ar">الشتاء</span> <span class="en" style="display: none;">Winter</span> </strong> 14-24°C
+        </div>
+        <div class="temp-item"><strong> <span class="ar">الربيع</span> <span class="en" style="display: none;">Spring</span> </strong> 26-36°C
+        </div>
+        <div class="temp-item"><strong> <span class="ar">الصيف</span> <span class="en" style="display: none;">Summer</span> </strong> 33-44°C
+        </div>
+        <div class="temp-item"><strong> <span class="ar">الخريف</span> <span class="en" style="display: none;">Autumn</span> </strong> 27-37°C
+        </div>
+       </div>
+      </div>
+      <div class="city-image" style="background-image: url('https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=1200&amp;q=80')"></div>
+     </div>
+    </section><!-- Jeddah Section -->
+    <section id="jeddah" class="content-section">
+     <div class="city-details">
+      <div class="city-info">
+       <h2><span class="ar">جدة</span> <span class="en" style="display: none;">Jeddah</span></h2>
+       <p><span class="ar">"عروس البحر الأحمر" بجوها المعتدل ومعالمها التاريخية والشواطئ الجميلة، تعد مركزًا ثقافيًا وسياحيًا هامًا.</span> <span class="en" style="display: none;">"Bride of the Red Sea" with its moderate climate, historical landmarks and beautiful beaches, it is an important cultural and tourist center.</span></p>
+       <div class="news-highlight">
+        <h3><span class="ar">📰 خبر حديث</span> <span class="en" style="display: none;">📰 Recent News</span></h3>
+        <p><span class="ar">استضافة فعالية دولية للسياحة البحرية في نادي جدة لليخوت بمشاركة الإمارات ودول أخرى.</span> <span class="en" style="display: none;">Hosting an international marine tourism event at Jeddah Yacht Club with participation from UAE and other countries.</span></p>
+       </div>
+       <h3><span class="ar">🌡️ درجات الحرارة</span> <span class="en" style="display: none;">🌡️ Temperature</span></h3>
+       <div class="temperature-grid">
+        <div class="temp-item"><strong> <span class="ar">الشتاء</span> <span class="en" style="display: none;">Winter</span> </strong> 17-29°C
+        </div>
+        <div class="temp-item"><strong> <span class="ar">الربيع</span> <span class="en" style="display: none;">Spring</span> </strong> 26-35°C
+        </div>
+        <div class="temp-item"><strong> <span class="ar">الصيف</span> <span class="en" style="display: none;">Summer</span> </strong> 33-41°C
+        </div>
+        <div class="temp-item"><strong> <span class="ar">الخريف</span> <span class="en" style="display: none;">Autumn</span> </strong> 27-37°C
+        </div>
+       </div>
+      </div>
+      <div class="city-image" style="background-image: url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=1200&amp;q=80')"></div>
+     </div>
+    </section><!-- Mecca Section -->
+    <section id="mecca" class="content-section">
+     <div class="city-details">
+      <div class="city-info">
+       <h2><span class="ar">مكة المكرمة</span> <span class="en" style="display: none;">Mecca</span></h2>
+       <p><span class="ar">المدينة المقدسة التي تضم المسجد الحرام والكعبة، وجهة الحج والعمرة المهمة للمسلمين في العالم.</span> <span class="en" style="display: none;">The holy city that houses the Grand Mosque and the Kaaba, an important pilgrimage destination for Muslims worldwide.</span></p>
+       <div class="news-highlight">
+        <h3><span class="ar">📰 خبر حديث</span> <span class="en" style="display: none;">📰 Recent News</span></h3>
+        <p><span class="ar">تنظيم موسم حج 2025 بدرجة عالية من التنظيم والإجراءات الصحية لضمان سلامة الحجاج.</span> <span class="en" style="display: none;">Organizing the 2025 Hajj season with high levels of organization and health procedures to ensure pilgrims' safety.</span></p>
+       </div>
+       <h3><span class="ar">🌡️ درجات الحرارة</span> <span class="en" style="display: none;">🌡️ Temperature</span></h3>
+       <div class="temperature-grid">
+        <div class="temp-item"><strong> <span class="ar">الشتاء</span> <span class="en" style="display: none;">Winter</span> </strong> 16-29°C
+        </div>
+        <div class="temp-item"><strong> <span class="ar">الربيع</span> <span class="en" style="display: none;">Spring</span> </strong> 28-38°C
+        </div>
+        <div class="temp-item"><strong> <span class="ar">الصيف</span> <span class="en" style="display: none;">Summer</span> </strong> 35-44°C
+        </div>
+        <div class="temp-item"><strong> <span class="ar">الخريف</span> <span class="en" style="display: none;">Autumn</span> </strong> 30-40°C
+        </div>
+       </div>
+      </div>
+      <div class="city-image" style="background-image: url('https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=1200&amp;q=80')"></div>
+     </div>
+    </section><!-- Dammam Section -->
+    <section id="dammam" class="content-section">
+     <div class="city-details">
+      <div class="city-info">
+       <h2><span class="ar">الدمام</span> <span class="en" style="display: none;">Dammam</span></h2>
+       <p><span class="ar">مركز المنطقة الشرقية الصناعي والتجاري، يشتهر بمينائه الكبير ومرافقه الترفيهية المتنوعة.</span> <span class="en" style="display: none;">The industrial and commercial center of the Eastern Province, famous for its large port and diverse recreational facilities.</span></p>
+       <div class="news-highlight">
+        <h3><span class="ar">📰 خبر حديث</span> <span class="en" style="display: none;">📰 Recent News</span></h3>
+        <p><span class="ar">تدشين مهرجان الربيع 2025 بعروض ترفيهية ومسابقات رياضية وأحداث متنوعة.</span> <span class="en" style="display: none;">Launch of Spring Festival 2025 with entertainment shows, sports competitions and various events.</span></p>
+       </div>
+       <h3><span class="ar">🌡️ درجات الحرارة</span> <span class="en" style="display: none;">🌡️ Temperature</span></h3>
+       <div class="temperature-grid">
+        <div class="temp-item"><strong> <span class="ar">الشتاء</span> <span class="en" style="display: none;">Winter</span> </strong> 20-36°C
+        </div>
+        <div class="temp-item"><strong> <span class="ar">الربيع</span> <span class="en" style="display: none;">Spring</span> </strong> 25-38°C
+        </div>
+        <div class="temp-item"><strong> <span class="ar">الصيف</span> <span class="en" style="display: none;">Summer</span> </strong>
+        </div><strong>
+         <div class="temp-item"><strong> <span class="ar">الخريف</span> <span class="en" style="display: none;">Autumn</span> </strong> 29-39°C
+         </div></strong>
+       </div><strong> </strong>
+      </div><strong>
+       <div class="city-image" style="background-image: url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=1200&amp;q=80')"></div></strong>
+     </div><strong> </strong>
+    </section><strong> <!-- Contact Section -->
+     <section class="contact-section">
+      <h2 id="contact-title"><span class="ar">تواصل معنا</span> <span class="en" style="display: none;">Contact Us</span></h2>
+      <div class="contact-content">
+       <form class="contact-form" id="contactForm">
+        <div class="form-group"><label for="name"> <span class="ar">الاسم</span> <span class="en" style="display: none;">Name</span> </label> <input type="text" id="name" name="name" required>
+        </div>
+        <div class="form-group"><label for="email"> <span class="ar">البريد الإلكتروني</span> <span class="en" style="display: none;">Email</span> </label> <input type="email" id="email" name="email" required>
+        </div>
+        <div class="form-group"><label for="message"> <span class="ar">الرسالة</span> <span class="en" style="display: none;">Message</span> </label> <textarea id="message" name="message" required></textarea>
+        </div><button type="submit" class="submit-btn" id="submitBtn"> <span class="ar">إرسال الرسالة</span> <span class="en" style="display: none;">Send Message</span> </button>
+        <div class="success-message" id="successMessage"><span class="ar">تم إرسال رسالتك بنجاح! شكرًا لتواصلك معنا.</span> <span class="en" style="display: none;">Your message has been sent successfully! Thank you for contacting us.</span>
+        </div>
+       </form>
+       <div class="social-links">
+        <h3><span class="ar">تابعونا على</span> <span class="en" style="display: none;">Follow Us</span></h3>
+        <div class="social-icons"><a href="https://wa.me/966500000000" target="_blank" rel="noopener noreferrer" class="social-icon" title="واتساب / WhatsApp"> 📱 </a> <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-icon" title="إنستجرام / Instagram"> 📷 </a> <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="social-icon" title="تويتر / Twitter"> 🐦 </a>
+        </div>
+       </div>
+      </div>
+     </section></strong>
+   </div><strong> </strong>
+  </main><strong> <script>
+        // Configuration object
+        const defaultConfig = {
+            site_title_ar: "مدن السعودية",
+            site_title_en: "Saudi Cities",
+            welcome_message_ar: "اكتشفوا سحر وتنوع مدن المملكة من حيث الثقافة، المناخ، والفعاليات الحديثة في كل مدينة.",
+            welcome_message_en: "Discover the magic and diversity of the Kingdom's cities in terms of culture, climate, and modern events in each city.",
+            contact_title_ar: "تواصل معنا",
+            contact_title_en: "Contact Us",
+            primary_color: "#1A237E",
+            secondary_color: "#C9B037",
+            accent_color: "#E8F5E8"
+        };
+
+        let currentLanguage = 'ar';
+
+        // Data handler for contact form submissions
+        const dataHandler = {
+            onDataChanged(data) {
+                console.log(`تم حفظ ${data.length} رسالة في الكانفا شيت`);
+            }
+        };
+
+        // Initialize Data SDK
+        async function initializeDataSDK() {
+            if (window.dataSdk) {
+                const initResult = await window.dataSdk.init(dataHandler);
+                if (!initResult.isOk) {
+                    console.error("فشل في تهيئة Data SDK");
+                }
+            }
+        }
+
+        // Language switching functionality
+        function initializeLanguageToggle() {
+            const languageToggle = document.getElementById('languageToggle');
+            const body = document.body;
+            const html = document.documentElement;
+
+            languageToggle.addEventListener('click', () => {
+                if (currentLanguage === 'ar') {
+                    // Switch to English
+                    currentLanguage = 'en';
+                    body.classList.add('en');
+                    html.setAttribute('lang', 'en');
+                    html.setAttribute('dir', 'ltr');
+                    languageToggle.textContent = 'العربية';
+                    
+                    // Hide Arabic text, show English text
+                    document.querySelectorAll('.ar').forEach(el => el.style.display = 'none');
+                    document.querySelectorAll('.en').forEach(el => el.style.display = 'inline');
+                    
+                    // Update placeholders
+                    document.getElementById('name').placeholder = 'Enter your name';
+                    document.getElementById('email').placeholder = 'Enter your email';
+                    document.getElementById('message').placeholder = 'Write your message here...';
+                    
+                } else {
+                    // Switch to Arabic
+                    currentLanguage = 'ar';
+                    body.classList.remove('en');
+                    html.setAttribute('lang', 'ar');
+                    html.setAttribute('dir', 'rtl');
+                    languageToggle.textContent = 'English';
+                    
+                    // Hide English text, show Arabic text
+                    document.querySelectorAll('.en').forEach(el => el.style.display = 'none');
+                    document.querySelectorAll('.ar').forEach(el => el.style.display = 'inline');
+                    
+                    // Update placeholders
+                    document.getElementById('name').placeholder = 'أدخل اسمك الكريم';
+                    document.getElementById('email').placeholder = 'أدخل بريدك الإلكتروني';
+                    document.getElementById('message').placeholder = 'اكتب رسالتك هنا...';
+                }
+            });
+        }
+
+        // Tab switching functionality
+        function initializeTabs() {
+            const tabs = document.querySelectorAll('.nav-tab');
+            const sections = document.querySelectorAll('.content-section');
+            const cityCards = document.querySelectorAll('.city-card');
+
+            function showSection(targetCity) {
+                tabs.forEach(tab => tab.classList.remove('active'));
+                sections.forEach(section => section.classList.remove('active'));
+
+                const activeTab = document.querySelector(`[data-city="${targetCity}"]`);
+                const activeSection = document.getElementById(targetCity);
+                
+                if (activeTab && activeSection) {
+                    activeTab.classList.add('active');
+                    activeSection.classList.add('active');
+                }
+            }
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const targetCity = tab.getAttribute('data-city');
+                    showSection(targetCity);
+                });
+            });
+
+            cityCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const targetCity = card.getAttribute('data-city');
+                    showSection(targetCity);
+                });
+            });
+        }
+
+        // Contact form functionality
+        function initializeContactForm() {
+            const form = document.getElementById('contactForm');
+            const submitBtn = document.getElementById('submitBtn');
+            const successMessage = document.getElementById('successMessage');
+
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                const originalText = submitBtn.innerHTML;
+                const loadingTextAr = 'جاري الإرسال... <span class="loading"></span>';
+                const loadingTextEn = 'Sending... <span class="loading"></span>';
+                
+                submitBtn.innerHTML = currentLanguage === 'ar' ? loadingTextAr : loadingTextEn;
+                submitBtn.disabled = true;
+
+                const formData = new FormData(form);
+                const contactData = {
+                    name: formData.get('name'),
+                    email: formData.get('email'),
+                    message: formData.get('message'),
+                    timestamp: new Date().toISOString()
+                };
+
+                try {
+                    if (window.dataSdk) {
+                        const result = await window.dataSdk.create(contactData);
+                        
+                        if (result.isOk) {
+                            successMessage.style.display = 'block';
+                            form.reset();
+                            
+                            setTimeout(() => {
+                                successMessage.style.display = 'none';
+                            }, 5000);
+                        } else {
+                            throw new Error('فشل في حفظ الرسالة');
+                        }
+                    } else {
+                        successMessage.style.display = 'block';
+                        form.reset();
+                        
+                        setTimeout(() => {
+                            successMessage.style.display = 'none';
+                        }, 5000);
+                    }
+                } catch (error) {
+                    const errorTextAr = 'حدث خطأ في إرسال الرسالة. يرجى المحاولة مرة أخرى.';
+                    const errorTextEn = 'An error occurred while sending the message. Please try again.';
+                    
+                    successMessage.innerHTML = `
+                        <span class="ar" style="display: ${currentLanguage === 'ar' ? 'inline' : 'none'}">${errorTextAr}</span>
+                        <span class="en" style="display: ${currentLanguage === 'en' ? 'inline' : 'none'}">${errorTextEn}</span>
+                    `;
+                    successMessage.style.backgroundColor = 'rgba(255, 0, 0, 0.2)';
+                    successMessage.style.borderColor = '#ff0000';
+                    successMessage.style.color = '#ff0000';
+                    successMessage.style.display = 'block';
+                    
+                    setTimeout(() => {
+                        successMessage.style.display = 'none';
+                        successMessage.innerHTML = `
+                            <span class="ar">تم إرسال رسالتك بنجاح! شكرًا لتواصلك معنا.</span>
+                            <span class="en" style="display: none;">Your message has been sent successfully! Thank you for contacting us.</span>
+                        `;
+                        successMessage.style.backgroundColor = 'rgba(76, 175, 80, 0.2)';
+                        successMessage.style.borderColor = '#4CAF50';
+                        successMessage.style.color = '#4CAF50';
+                    }, 5000);
+                }
+
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            });
+        }
+
+        // Render function for Element SDK
+        async function render(config) {
+            const siteTitle = document.getElementById('site-title');
+
+            if (siteTitle) {
+                const titleAr = config.site_title_ar || defaultConfig.site_title_ar;
+                const titleEn = config.site_title_en || defaultConfig.site_title_en;
+                siteTitle.textContent = currentLanguage === 'ar' ? titleAr : titleEn;
+            }
+
+            // Apply colors if they exist in config
+            if (config.primary_color) {
+                document.documentElement.style.setProperty('--primary-color', config.primary_color);
+            }
+            if (config.secondary_color) {
+                document.documentElement.style.setProperty('--secondary-color', config.secondary_color);
+            }
+            if (config.accent_color) {
+                document.documentElement.style.setProperty('--accent-color', config.accent_color);
+            }
+        }
+
+        // Element SDK capabilities
+        function mapToCapabilities(config) {
+            return {
+                recolorables: [
+                    {
+                        get: () => config.primary_color || defaultConfig.primary_color,
+                        set: (value) => {
+                            if (window.elementSdk) {
+                                window.elementSdk.setConfig({ primary_color: value });
+                            }
+                        }
+                    },
+                    {
+                        get: () => config.secondary_color || defaultConfig.secondary_color,
+                        set: (value) => {
+                            if (window.elementSdk) {
+                                window.elementSdk.setConfig({ secondary_color: value });
+                            }
+                        }
+                    },
+                    {
+                        get: () => config.accent_color || defaultConfig.accent_color,
+                        set: (value) => {
+                            if (window.elementSdk) {
+                                window.elementSdk.setConfig({ accent_color: value });
+                            }
+                        }
+                    }
+                ],
+                borderables: [],
+                fontEditable: undefined,
+                fontSizeable: undefined
+            };
+        }
+
+        // Map to edit panel values
+        function mapToEditPanelValues(config) {
+            return new Map([
+                ["site_title_ar", config.site_title_ar || defaultConfig.site_title_ar],
+                ["site_title_en", config.site_title_en || defaultConfig.site_title_en],
+                ["welcome_message_ar", config.welcome_message_ar || defaultConfig.welcome_message_ar],
+                ["welcome_message_en", config.welcome_message_en || defaultConfig.welcome_message_en],
+                ["contact_title_ar", config.contact_title_ar || defaultConfig.contact_title_ar],
+                ["contact_title_en", config.contact_title_en || defaultConfig.contact_title_en]
+            ]);
+        }
+
+        // Initialize everything when page loads
+        document.addEventListener('DOMContentLoaded', async () => {
+            await initializeDataSDK();
+
+            if (window.elementSdk) {
+                window.elementSdk.init({
+                    defaultConfig,
+                    render,
+                    mapToCapabilities,
+                    mapToEditPanelValues
+                });
+            }
+
+            initializeLanguageToggle();
+            initializeTabs();
+            initializeContactForm();
+
+            await render(defaultConfig);
+        });
+    </script></strong>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'99288274866de28e',t:'MTc2MTEzMTAyMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
